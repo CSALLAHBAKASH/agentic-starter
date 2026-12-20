@@ -1,4 +1,10 @@
-.PHONY: backend frontend
+.PHONY: up backend frontend
+
+up:
+	(cd backend && uv run uvicorn app.main:app --reload) & (cd frontend && npm run dev) & wait
+
+down:
+	-fuser -k 8000/tcp 3000/tcp 2>/dev/null || true
 
 backend:
 	cd backend && uv run uvicorn app.main:app --reload
@@ -20,3 +26,4 @@ frontend:
 
 
 # git rm --cached backend/.env
+# git add . && git commit -m "make file update"
